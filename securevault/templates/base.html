@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SecureVault</title>
+<link rel="stylesheet" href="/static/style.css">
+
+<style>
+body {
+    background: black;
+    color: white;
+    margin: 0;
+    transition: opacity 0.3s ease;
+}
+</style>
+
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">SecureVault</div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/services">Services</a>
+        <a href="/contact">Contact</a>
+    </nav>
+</header>
+
+{% block content %}{% endblock %}
+
+<script>
+// page transition
+document.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", function(e) {
+        if (this.href.includes("#")) return;
+
+        e.preventDefault();
+        document.body.style.opacity = "0";
+
+        setTimeout(() => {
+            window.location = this.href;
+        }, 300);
+    });
+});
+window.onload = () => {
+    document.body.style.opacity = "1";
+};
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting){
+            entry.target.classList.add("show");
+        }
+    });
+}, { threshold: 0.2 });
+
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html> 

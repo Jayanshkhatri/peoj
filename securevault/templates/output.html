@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Decrypted Output - SecureVault</title>
+<link rel="stylesheet" href="/static/style.css">
+
+<!-- 🔥 PREVENT WHITE FLASH -->
+<style>
+html, body {
+    background: #050505;
+    color: #fff;
+}
+
+body {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+body.loaded {
+    opacity: 1;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- 🔥 BACKGROUND -->
+<div class="bg-glow">
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+<!-- ================= MAIN ================= -->
+<div class="page-container">
+
+    <!-- 🔙 BACK -->
+    <a href="/dashboard" class="back-btn premium-back">
+        ← Back to Dashboard
+    </a>
+
+    <!-- 💎 CARD -->
+    <div class="premium-card fade-in">
+
+        <!-- HEADER -->
+        <p class="tag">DECRYPTION SUCCESS</p>
+
+        <h1 class="title">{{ filename }}</h1>
+
+        <p class="subtitle">
+            File successfully decrypted and restored
+        </p>
+
+        <!-- OUTPUT -->
+        <div class="output-wrapper">
+
+            <div class="output-header">
+                <span>Decrypted Data</span>
+                <button onclick="copyData()" class="copy-btn">Copy</button>
+            </div>
+
+            <pre id="outputData">{{ data }}</pre>
+
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="action-row">
+
+            <a href="/dashboard" class="premium-btn small">
+                Dashboard
+            </a>
+
+            <a href="/decrypt" class="premium-btn small outline">
+                Decrypt Again
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+function copyData() {
+    const text = document.getElementById("outputData").innerText;
+
+    navigator.clipboard.writeText(text);
+
+    const btn = document.querySelector(".copy-btn");
+    btn.innerText = "Copied ✓";
+
+    setTimeout(() => {
+        btn.innerText = "Copy";
+    }, 2000);
+}
+
+window.addEventListener("load", () => {
+    document.body.classList.add("loaded");
+});
+</script>
+
+</body>
+</html> 

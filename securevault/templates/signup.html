@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SecureVault - Sign Up</title>
+<link rel="stylesheet" href="/static/auth.css">
+
+<style>
+body {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+body.loaded {
+    opacity: 1;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- 🌌 BACKGROUND -->
+<div class="auth-bg">
+    <span></span>
+    <span></span>
+</div>
+
+<!-- 🧊 CONTAINER -->
+<div class="auth-container">
+<div class="auth-box">
+
+    <!-- HEADER -->
+    <div class="auth-header">
+        <h1 class="logo">SecureVault</h1>
+        <p class="subtitle">Create Secure Identity</p>
+    </div>
+
+    <!-- SWITCH -->
+    <div class="switch-bar">
+        <a href="/signin" class="switch-btn">Sign In</a>
+        <a href="/signup" class="switch-btn active">Sign Up</a>
+    </div>
+
+    <!-- FLASH MESSAGE -->
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+        <div class="flash-message">{{ messages[0] }}</div>
+    {% endif %}
+    {% endwith %}
+
+    <!-- FORM -->
+    <form method="POST" autocomplete="off">
+
+        <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" name="name" required autocomplete="off">
+        </div>
+
+        <div class="input-group">
+            <label>Email Address</label>
+            <input type="email" name="email" required autocomplete="off">
+        </div>
+
+        <div class="input-group">
+            <label>Phone Number</label>
+            <input type="text" name="phone" required autocomplete="off">
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" name="password" required autocomplete="new-password">
+        </div>
+
+        <button class="auth-btn">Generate Identity</button>
+
+    </form>
+
+    <!-- FOOTER -->
+    <div class="auth-footer">
+        <p>Hash-based Identity • Encrypted Access • SecureVault</p>
+    </div>
+
+</div>
+</div>
+
+<!-- FADE-IN FIX -->
+<script>
+window.addEventListener("load", () => {
+    document.body.classList.add("loaded");
+});
+</script>
+
+</body>
+</html> 

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>View File</title>
+
+<style>
+body {
+    background: #050505;
+    color: #00ff88;
+    font-family: monospace;
+    padding: 40px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+.file-box {
+    background: black !important;
+    color: #00ff88 !important;
+
+    border: 1px solid rgba(0,255,136,0.3);
+    padding: 20px;
+    border-radius: 10px;
+
+    white-space: pre-wrap;
+    overflow-x: auto;
+} 
+
+h1 {
+    margin-bottom: 20px;
+    color: #FA8112;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 20px;
+    color: #FA8112;
+    text-decoration: none;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>{{ filename }}</h1>
+
+    <!-- ✅ SAFE TEXT RENDER -->
+    <div class="file-box">
+        <pre>{{ content }}</pre>
+    </div>
+
+    <a href="/dashboard" class="back">← Back to Dashboard</a>
+
+</div>
+
+</body>
+</html> 

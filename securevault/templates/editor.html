@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create File - SecureVault</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<!-- 🔥 PREMIUM BACKGROUND -->
+<div class="bg-glow">
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+<!-- ================= MAIN CONTAINER ================= -->
+<div class="page-container">
+
+    <!-- 🔙 BACK BUTTON -->
+    <a href="/dashboard" class="back-btn premium-back">
+        ← Back to Dashboard
+    </a>
+
+    <!-- 💎 EDITOR CARD -->
+    <div class="premium-card fade-in">
+
+        <!-- TAG -->
+        <p class="tag">SECURE FILE CREATION</p>
+
+        <!-- TITLE -->
+        <h1 class="title">Create New File</h1>
+
+        <!-- SUBTEXT -->
+        <p class="subtitle">
+            Write, store, and manage your data securely inside the vault
+        </p>
+
+        <!-- ================= FORM ================= -->
+        <form method="POST" action="/save" class="premium-form">
+
+            <!-- FILE NAME -->
+            <div class="input-group">
+                <label>File Name</label>
+                <input 
+                    type="text" 
+                    name="filename" 
+                    placeholder="Enter file name"
+                    autocomplete="off"
+                    required
+                >
+            </div>
+
+            <!-- CONTENT -->
+            <div class="input-group">
+                <label>File Content</label>
+                <textarea 
+                    name="content" 
+                    placeholder="Write your secure content here..."
+                    required
+                ></textarea>
+            </div>
+
+            <!-- SUBMIT -->
+            <button type="submit" class="premium-btn">
+                💾 Save File Securely
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html> 

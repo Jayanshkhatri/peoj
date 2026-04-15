@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SecureVault - Sign In</title>
+<link rel="stylesheet" href="/static/auth.css">
+
+<style>
+/* 🚫 PREVENT WHITE FLASH */
+html, body {
+    background: #050505;
+    color: #fff;
+}
+
+/* ✨ SMOOTH FADE-IN */
+body {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+body.loaded {
+    opacity: 1;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- 🔥 PAGE TRANSITION OVERLAY -->
+<div id="page-transition"></div>
+
+<!-- BACKGROUND -->
+<div class="auth-bg">
+    <span></span>
+    <span></span>
+</div>
+
+<!-- CONTAINER -->
+<div class="auth-container">
+<div class="auth-box">
+
+    <!-- LOGO / TITLE -->
+    <div class="auth-header">
+        <h1 class="logo">SecureVault</h1>
+        <p class="subtitle">Authorized Access Portal</p>
+    </div>
+
+    <!-- SWITCH -->
+    <div class="switch-bar">
+        <a href="/signin" class="switch-btn active">Sign In</a>
+        <a href="/signup" class="switch-btn">Sign Up</a>
+    </div>
+
+    <!-- FLASH MESSAGE -->
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+        <div class="flash-message">{{ messages[0] }}</div>
+    {% endif %}
+    {% endwith %}
+
+    <!-- FORM -->
+    <form method="POST" autocomplete="off">
+
+        <div class="input-group">
+            <label>Hash ID</label>
+            <input 
+                type="text" 
+                name="hash" 
+                placeholder="Enter your unique hash ID" 
+                required 
+                autocomplete="off">
+        </div>
+
+        <button class="auth-btn">Continue</button>
+
+    </form>
+
+    <!-- FOOT NOTE -->
+    <div class="auth-footer">
+        <p>Protected by SecureVault Encryption Layer</p>
+    </div>
+
+</div>
+</div>
+
+<!-- ================= STYLES FOR TRANSITION ================= -->
+<style>
+#page-transition {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: #050505;
+    z-index: 9999;
+
+    opacity: 1;
+    transition: opacity 0.4s ease;
+}
+
+body.loaded #page-transition {
+    opacity: 0;
+    pointer-events: none;
+}
+</style>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+window.addEventListener("load", () => {
+    document.body.classList.add("loaded");
+});
+
+/* AUTO REMOVE FLASH */
+setTimeout(() => {
+    const flash = document.querySelector(".flash-message");
+    if (flash) {
+        flash.style.opacity = "0";
+        setTimeout(() => flash.remove(), 300);
+    }
+}, 3000);
+</script>
+
+</body>
+</html> 

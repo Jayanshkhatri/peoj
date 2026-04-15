@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SecureVault OS</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+
+</head>
+
+<body>
+    <div class="ai-core"></div>
+    <div class="grid-overlay"></div>
+    <div class="cursor-glow"></div> 
+
+<div class="system-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">SecureVault</div>
+
+        <div class="nav-links">
+            <a href="/dashboard" class="active">Dashboard</a>
+            <a href="/new">New File</a>
+            <a href="/encrypt">Encrypt</a>
+            <a href="/decrypt">Decrypt</a>
+            <a href="/logout">Logout</a>
+        </div>
+
+        <div class="status-live">● SYSTEM ACTIVE</div>
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <!-- TOP -->
+        <div class="topbar">
+            <h1>Encryption Control System</h1>
+            <input id="searchInput" placeholder="Search files..." class="search">
+        </div>
+
+        <!-- DATA HOLDER -->
+        <div id="pieData"
+             data-enc="{{ encrypted_count }}"
+             data-dec="{{ decrypted_count }}">
+        </div>
+
+        <!-- ===== ADVANCED PANEL ===== -->
+        <div class="advanced-grid">
+
+            <!-- CLOCK -->
+            <div class="panel clock-panel">
+                <h3>System Time</h3>
+                <div id="clock">00:00:00</div>
+            </div>
+
+            <!-- 🔥 CIRCULAR ENCRYPTION RING -->
+            <div class="panel ring-panel">
+                <h3>Encryption Ratio</h3>
+                <div class="ring">
+                    <svg width="180" height="180">
+                        <circle cx="90" cy="90" r="70" class="bg-ring"/>
+                        <circle cx="90" cy="90" r="70" class="progress-ring" id="progressRing"/>
+                    </svg>
+                    <div class="ring-text" id="ringText">0%</div>
+                </div>
+            </div>
+
+            <!-- 🔥 LIVE SYSTEM LOAD -->
+            <div class="panel">
+                <h3>System Activity</h3>
+                <div class="bars" id="bars">
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- FILE SYSTEM -->
+        <div class="file-system">
+
+            <h2>Secure Vault</h2>
+
+            <div class="file-grid" id="fileGrid">
+
+                {% for file in files %}
+                <div class="file-card">
+
+                    <div class="file-top">
+                        <span>📄</span>
+
+                        <span class="status 
+                        {% if file.status == 'Encrypted' %}enc{% else %}dec{% endif %}">
+                            {{ file.status }}
+                        </span>
+                    </div>
+
+                    <div class="file-name">{{ file.name }}</div>
+
+                    <a href="/view/{{ file.name | urlencode }}" class="view-btn">VIEW</a> 
+
+                </div>
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+<script>
+
+    window.onload = function() {
+    
+        /* ===== PAGE LOAD EFFECT ===== */
+        document.body.classList.add("loaded");
+    
+    
+        /* ===== CLOCK ===== */
+        function updateClock() {
+            document.getElementById("clock").innerText =
+                new Date().toLocaleTimeString();
+        }
+        updateClock(); // run instantly
+        setInterval(updateClock, 1000);
+    
+    
+        /* ===== GET DATA ===== */
+        var dataDiv = document.getElementById("pieData");
+    
+        var enc = parseInt(dataDiv.getAttribute("data-enc")) || 0;
+        var dec = parseInt(dataDiv.getAttribute("data-dec")) || 0;
+        var total = enc + dec;
+    
+        if (total === 0) {
+            enc = 1; dec = 1; total = 2;
+        }
+    
+    
+        /* ===== ENCRYPTION RING ===== */
+        var percent = Math.floor((enc / total) * 100);
+    
+        var circle = document.getElementById("progressRing");
+        var radius = 70;
+        var circumference = 2 * Math.PI * radius;
+    
+        circle.style.strokeDasharray = circumference;
+    
+        function animateRing() {
+            var offset = circumference - (percent / 100) * circumference;
+            circle.style.strokeDashoffset = offset;
+            document.getElementById("ringText").innerText = percent + "%";
+        }
+    
+        animateRing();
+    
+    
+        /* ===== LIVE BARS ===== */
+        var bars = document.querySelectorAll(".bar");
+    
+        setInterval(function() {
+            bars.forEach(function(bar) {
+                var h = Math.random() * 100 + 20;
+                bar.style.height = h + "px";
+            });
+        }, 600);
+    
+    
+        /* ===== SEARCH SYSTEM ===== */
+        var searchInput = document.getElementById("searchInput");
+    
+        searchInput.addEventListener("input", function () {
+    
+            var value = this.value.toLowerCase().trim();
+            var cards = document.querySelectorAll(".file-card");
+    
+            cards.forEach(function (card) {
+    
+                var name = card.querySelector(".file-name").innerText.toLowerCase();
+    
+                if (name.includes(value)) {
+                    card.style.display = "";
+                } else {
+                    card.style.display = "none";
+                }
+    
+            });
+    
+        });
+    
+    };
+    
+    
+    /* ===== CURSOR GLOW (OUTSIDE onload is OK) ===== */
+    document.addEventListener("mousemove", function(e){
+        var glow = document.querySelector(".cursor-glow");
+        if (glow) {
+            glow.style.left = e.clientX + "px";
+            glow.style.top = e.clientY + "px";
+        }
+    });
+    
+    </script> 
+
+</body>
+</html> 
